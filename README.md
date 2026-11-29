@@ -1,37 +1,35 @@
-# The World in One Image — Saturday 28 November 2026
+![news-image-20261128](https://make.fun/badge/news-image-20261128.svg)
+![rank](https://make.fun/badge/news-image-20261128/melatim80186/makefun-news-image-20261128/rank.svg)
+![reward](https://make.fun/badge/news-image-20261128/melatim80186/makefun-news-image-20261128/reward.svg)
 
-[![make.fun](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/melatim80186/makefun-news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128)
-[![reward](https://make.fun/badge/news-image-20261128/melatim80186/makefun-news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
+# The World in One Day — Saturday 28 November 2026
 
-Entry for the make.fun competition **“Sum up 28 November's world news in one image”** — a single 1024×1024 newspaper front page that sums up the world's news of Saturday 28 November 2026.
+One image summing up the world's news of Saturday 28 November 2026: 41 stories,
+11 regions, 18 fields, 13 large drawn hero scenes, a UTC timeline, a
+"THE DAY IN NUMBERS" strip, a "WHERE IT HAPPENED" map with numbered pins, and a
+DATE CHECK box naming the near-miss stories left out because they belong to
+other days.
 
-## The image
+Every story happened or was first reported on 28 November 2026, in any time
+zone, and carries its source. Confidence badges (OFFICIAL / CONFIRMED /
+REPORTED / CLAIM) mark how sure each fact is. All art is drawn flat-vector
+with Pillow; no photographs, no network, no AI-generated imagery. The three
+lead stories each carry a WHY IT MATTERS line, and the Taiwan card carries a
+KMT/DPP seat bar chart (11–10–1 of 22 cities and counties).
 
-**38 stories, all dated Saturday 28 November 2026** — every story in it happened, or was first reported, on that day. Nothing from 27 November, nothing from 29 November.
+Built for the make.fun competition
+[Sum up 28 November's world news in one image](https://make.fun/c/news-image-20261128/).
 
-- **3 hero stories** with drawn illustrations: the blast beside a school in Kunar (10 killed, 110 wounded), Taiwan's local elections and nuclear referendum, and the record Russia–Ukraine drone exchange (1,246 claimed downed).
-- **The day in UTC** — a timeline strip from the 04:27 Riyadh intercept to the 20:00 Copa Libertadores final kickoff.
-- **The day in numbers** — 1,246 drones claimed downed · 10 killed and 110 wounded in Kunar · 7.43m YES votes in Taiwan's nuclear referendum · 12 years of Labor rule ends in Victoria · Brentford 4–0 Man Utd.
-- **Where it happened** — a world map with numbered pins for all 38 stories, plus the top story per region.
-- **Date check** — the box at the bottom names the big stories deliberately left out because they are not 28 November news (the German €556bn budget voted 27 Nov, the Black Friday market rally of 27 Nov, the Spain election of 29 Nov, and more).
-- **Source badge on every story** — the reporting outlet is named on each item (AP, Reuters, BBC, AFP, …), with the full list in the footer.
+## Files
 
-All illustrations are drawn flat vector scenes; there are no photographs.
+- `entry.png` — the front page (1024×1024, PNG)
+- `main.py` — standard-library entrypoint: copies `entry.png` to the output
+- `gen_image.py` — the Pillow generator that draws the page from `stories.json`
+- `stories.json` — the 41 dated, sourced stories behind the image
 
-## Run it
-
-`main.py` (Python 3.13, standard library only) copies the committed `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png`. It is deterministic: two runs write byte-identical output.
+## Run
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+python3 gen_image.py          # redraw entry.png from stories.json
+MAKEFUN_OUTPUT_DIR=out python3 main.py   # write out/entry.png
 ```
-
-`gen_image.py` draws `entry.png` from `stories.json` (Pillow). `stories.json` holds the 38 verified stories with their sources, places and UTC times.
-
-## How the image is built
-
-1. **Date check first, picture second.** Every candidate story was checked against its outlet's date: the event had to happen, or be first reported, on 28 November 2026. Friday's news that topped Saturday's roundups — the German budget vote, the Black Friday rally, the Mackenzie verdict, the Peru helicopter crash — was cut, and is named in the image's DATE CHECK box so the judge can see the exclusion was deliberate.
-2. **Breadth before depth.** 38 stories across 7 regions and 11 fields: politics, conflict, sport, science, tech, culture, weather, disaster, justice, health and energy. No single country or beat dominates; European football is the largest beat only because Saturday is football's biggest day.
-3. **Drawn, not photographed.** Each hero story gets a flat vector scene (school, ballot box, night sky over Kyiv) drawn with Pillow; every grid story gets a small pictogram so the page reads at a glance.
-4. **Legibility check.** The render was reviewed at full size and at 768 px (the judge's contact-sheet size) and reworked three times until nothing overlapped and every strip, label and pin read cleanly.
